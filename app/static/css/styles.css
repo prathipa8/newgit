@@ -1,0 +1,39 @@
+:root {
+  --primary: #0d6efd;
+  --bg-soft: #f5f8ff;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: linear-gradient(180deg, #eef4ff 0%, #f8fbff 70%);
+  color: #22314a;
+}
+
+.advisor-nav {
+  background: linear-gradient(90deg, #0c4cb3 0%, #1d6df2 100%);
+  box-shadow: 0 6px 20px rgba(11, 67, 153, 0.25);
+}
+
+.advisor-card {
+  border-radius: 1rem;
+  background: #fff;
+}
+
+.result-card {
+  background: var(--bg-soft);
+  border: 1px solid #dce8ff;
+  border-radius: 0.8rem;
+  padding: 1rem;
+}
+
+.result-card .label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  color: #5a6c8e;
+  margin-bottom: 0.35rem;
+}
+
+.table td,
+.table th {
+  font-size: 0.92rem;
+}

@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h2 class="h4 mb-1">Student Intelligence Dashboard</h2>
+    <p class="text-muted mb-0">Stored profiles with automated career outcomes.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('main.index') }}">New Analysis</a>
+</div>
+
+<div class="card shadow-sm border-0 advisor-card">
+  <div class="table-responsive">
+    <table class="table align-middle mb-0">
+      <thead class="table-light">
+        <tr>
+          <th>Name</th>
+          <th>Cluster</th>
+          <th>Score</th>
+          <th>Skill Gaps</th>
+          <th>Internship Domains</th>
+          <th>Created</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for profile in profiles %}
+          <tr>
+            <td>
+              <div class="fw-semibold">{{ profile.name }}</div>
+              <small class="text-muted">{{ profile.email }}</small>
+            </td>
+            <td>{{ profile.cluster_name }}</td>
+            <td><span class="badge text-bg-primary">{{ profile.alignment_score }}%</span></td>
+            <td>{{ profile.skill_gaps | join(', ') if profile.skill_gaps else 'None' }}</td>
+            <td>{{ profile.internship_domains | join(', ') }}</td>
+            <td><small>{{ profile.created_at }}</small></td>
+          </tr>
+        {% else %}
+          <tr>
+            <td colspan="6" class="text-center text-muted py-4">No profiles analyzed yet.</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
